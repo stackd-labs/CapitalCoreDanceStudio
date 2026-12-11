@@ -18,14 +18,19 @@ const ACCENT = ACCENTS.red
 // The portal's dedicated Majorette form (one class, ages 6-17).
 const PORTAL_REGISTER_URL = 'https://studio.capitalcoredance.com/register/majorette'
 
-const ROW = SCHEDULE.flatMap(({ day, classes }) => classes.map((c) => ({ ...c, day }))).find(
+const LIVE_ROW = SCHEDULE.flatMap(({ day, classes }) => classes.map((c) => ({ ...c, day }))).find(
   (c) => c.infoKey === 'Majorette'
 )
+// Majorette is off the Spring 2027 schedule (studio, 2026-12-11, "no majorette right
+// now"). The page stays up with its last times so it does not crash and can come back
+// by restoring the row in schedule.js.
+const IS_RUNNING = Boolean(LIVE_ROW)
+const ROW = LIVE_ROW ?? { day: 'Wednesday', time: '6:45 – 7:30 PM', start: '18:45', end: '19:30', instructor: 'Ms. Milan', ages: 'Ages 6–17' }
 const MONTHLY = monthlyPriceForMinutes(classLengthMinutes(ROW))
 const INFO = getClassInfo('Majorette')
 
 const FACTS = [
-  ['When', `${ROW.day}s, ${ROW.time}`],
+  ['When', IS_RUNNING ? `${ROW.day}s, ${ROW.time}` : 'Not running this spring. Ask us about the next session.'],
   ['Instructor', ROW.instructor],
   ['Ages', ROW.ages.replace('Ages ', '')],
   ['Tuition', `${money(MONTHLY)} a month`],
@@ -56,7 +61,9 @@ export default function Majorette() {
         clipStart={22}
         actions={
           <>
-            <PrimaryAction href={PORTAL_REGISTER_URL}>Register →</PrimaryAction>
+            {IS_RUNNING ? (
+              <PrimaryAction href={PORTAL_REGISTER_URL}>Register →</PrimaryAction>
+            ) : null}
             <GhostAction to="/contact">Ask us a question</GhostAction>
           </>
         }

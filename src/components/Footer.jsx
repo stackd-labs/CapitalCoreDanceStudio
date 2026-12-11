@@ -17,7 +17,6 @@ const LINK_COLUMNS = [
       { to: '/adult-classes', label: 'Adult Classes' },
       { to: '/little-movers', label: 'Little Movers' },
       { to: '/specialty-classes', label: 'Specialty Classes' },
-      { to: '/majorette', label: 'Majorette' },
       { to: '/tuition', label: 'Tuition' },
     ],
   },

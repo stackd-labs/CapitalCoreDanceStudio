@@ -4,7 +4,7 @@ import Footer from '../components/Footer'
 import SEO from '../components/SEO'
 import Hero from '../components/Hero'
 import StaffCard from '../components/StaffCard'
-import { INSTRUCTORS } from '../lib/instructors'
+import { INSTRUCTORS, NOT_PICTURED } from '../lib/instructors'
 import {
   Kicker,
   SectionHeading,
@@ -272,6 +272,21 @@ export default function About() {
               <StaffCard key={person.slug} person={person} accent={ACCENT} />
             ))}
           </div>
+
+          {NOT_PICTURED.length > 0 && (
+            <div data-testid="staff-not-pictured" className="mt-12 border-t border-white/[0.12] pt-8">
+              <Kicker accent={ACCENT} className="mb-4">Not pictured</Kicker>
+              <ul className="flex flex-col gap-3">
+                {NOT_PICTURED.map((p) => (
+                  <li key={p.slug} className="font-body text-base">
+                    <span className="text-white font-bold">{p.name}</span>
+                    <span className="text-mist-400"> · {p.role}</span>
+                    {p.specialties && <span className="text-mist-500 text-sm"> · {p.specialties}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 

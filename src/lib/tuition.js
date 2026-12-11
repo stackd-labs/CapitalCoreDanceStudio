@@ -75,7 +75,7 @@ export const REGISTRATION = {
 // charged at the normal by-length rate above.
 export const COMPANY_PRICING = {
   monthly: 150,
-  practiceHoursPerWeek: 3,
+  practiceHoursPerWeek: 2, // Tuesdays 6-8 PM only, from 2026-12-11 (was 3)
   includedClasses: 3,
 }
 

@@ -39,7 +39,7 @@ export default function SpecialtyClasses() {
     <div className="min-h-screen flex flex-col bg-ink-base">
       <SEO
         title="Specialty Dance Classes in Midlothian, VA | Capital Core Dance Studio"
-        description="Specialty classes at Capital Core Dance Studio in Midlothian, VA: Musical Theatre on Tuesdays and Majorette on Wednesdays. Beginner-friendly, all skill levels welcome."
+        description="Specialty classes at Capital Core Dance Studio in Midlothian, VA: Musical Theatre on Tuesdays. Beginner-friendly, all skill levels welcome."
         canonical="/specialty-classes"
         jsonLd={JSON_LD}
       />

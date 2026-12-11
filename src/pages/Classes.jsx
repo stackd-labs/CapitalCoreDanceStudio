@@ -184,8 +184,8 @@ export default function Classes() {
   return (
     <div className="min-h-screen flex flex-col bg-ink-base">
       <SEO
-        title="Fall 2026 Dance Classes in Midlothian, VA | Ballet, Hip Hop, Jazz &amp; More – Capital Core Dance Studio"
-        description="Fall 2026 dance classes (Aug 24 – Dec 18) for ages 2 through adult at Capital Core Dance Studio in Midlothian, VA. Ballet, jazz, hip hop, contemporary, tap, acro, lyrical, musical theatre, tumble, and pom/cheer. First class is always free."
+        title="Spring 2027 Dance Classes in Midlothian, VA | Ballet, Hip Hop, Jazz &amp; More – Capital Core Dance Studio"
+        description="Spring 2027 dance classes (Jan 11 – May 21) for ages 2 through adult at Capital Core Dance Studio in Midlothian, VA. Ballet, jazz, hip hop, contemporary, tap, modern, musical theatre, and adult classes. First class is always free."
         canonical="/classes"
         jsonLd={CLASSES_JSON_LD}
       />
@@ -232,8 +232,15 @@ export default function Classes() {
           photography is for. */}
       <section id="schedule" className="bg-ink-deep px-6 lg:px-24 py-16 lg:py-20 scroll-mt-24">
         <div className="max-w-[1440px] mx-auto">
-          <Kicker accent={ACCENT}>Fall 2026 · August 24 – December 18</Kicker>
-          <SectionHeading className="text-white mb-10">The full week</SectionHeading>
+          <Kicker accent={ACCENT}>Spring 2027 · January 11 – May 21</Kicker>
+          <SectionHeading className="text-white mb-6">The full week</SectionHeading>
+          <p
+            data-testid="schedule-subject-to-change"
+            className="font-body text-sm text-white border-l-4 border-core-red bg-white/[0.04] px-4 py-3 mb-10 max-w-[70ch]"
+          >
+            <span className="font-bold">The Spring 2027 schedule is subject to change.</span>{' '}
+            We will post any updates here and in the parent portal.
+          </p>
 
           {/* Whichever section comes first owns the empty state, so it moved up here with
               the calendar. Saying it twice on one page reads as a bug. */}
@@ -288,12 +295,12 @@ export default function Classes() {
             className="mt-8 border border-white/[0.12] bg-ink-panel px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-6"
           >
             <div className="text-center sm:text-left">
-              <Kicker accent={ACCENT} className="mb-2">Printable Fall Schedule</Kicker>
+              <Kicker accent={ACCENT} className="mb-2">Printable Spring Schedule</Kicker>
               <h3 className="font-display uppercase text-white text-2xl leading-none mb-2">
                 Save the whole schedule on one page
               </h3>
               <p className="font-body text-mist-400 text-sm leading-relaxed m-0">
-                A printable copy of the Fall 2026 schedule is on the way.
+                A printable copy of the Spring 2027 schedule is on the way.
               </p>
             </div>
             <button

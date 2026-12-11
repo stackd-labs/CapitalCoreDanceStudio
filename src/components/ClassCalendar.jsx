@@ -48,6 +48,7 @@ const CATEGORY_ACCENTS = {
   hiphop: 'border-l-core-orange',
   'tumble-cheer': 'border-l-core-red',
   adult: 'border-l-core-gold',
+  competition: 'border-l-core-red',
 }
 
 const BLOCK_BASE =
@@ -225,7 +226,7 @@ export default function ClassCalendar({ schedule, accent }) {
                           data-cluster-size={cluster.length}
                           data-cluster-index={index}
                           onClick={(e) => openClass(cls, day, e)}
-                          className={`absolute px-1.5 py-1 text-left overflow-hidden transition-colors focus:outline-none focus:ring-2 focus:ring-white ${BLOCK_BASE} ${CATEGORY_ACCENTS[cls.category] || CATEGORY_ACCENTS.adult}`}
+                          className={`absolute px-1.5 py-0.5 text-left overflow-hidden transition-colors focus:outline-none focus:ring-2 focus:ring-white ${BLOCK_BASE} ${CATEGORY_ACCENTS[cls.category] || CATEGORY_ACCENTS.adult}`}
                           style={{
                             top: startSlot * SLOT_PX + 1,
                             height: span * SLOT_PX - 2,
@@ -235,6 +236,11 @@ export default function ClassCalendar({ schedule, accent }) {
                         >
                           <span className="block font-body text-[10px] font-bold leading-tight">{cls.name}</span>{' '}<span className="sr-only">{day} </span>
                           <span className="block font-body text-[9px] opacity-70 leading-tight">{cls.time}</span>
+                          {cls.instructor && (
+                            <span data-testid="class-block-instructor" className="block font-body text-[9px] font-semibold text-mist-200 leading-tight">
+                              {cls.instructor}
+                            </span>
+                          )}
                         </button>
                       )
                     })
@@ -265,7 +271,10 @@ export default function ClassCalendar({ schedule, accent }) {
                       >
                         <span className="flex-1 min-w-0">
                           <span className="block font-body font-bold text-base">{cls.name}</span>{' '}<span className="sr-only">{day} </span>
-                          <span className="block font-body text-mist-500 text-sm mt-0.5">{cls.ages}</span>
+                          <span className="block font-body text-mist-500 text-sm mt-0.5">
+                            {cls.ages}
+                            {cls.instructor ? ` · ${cls.instructor}` : ''}
+                          </span>
                         </span>
                         <span className="font-body text-mist-200 text-sm font-medium flex-shrink-0">{cls.time}</span>
                       </button>

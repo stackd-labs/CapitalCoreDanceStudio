@@ -124,6 +124,11 @@ const CLASS_COUNT = SCHEDULE.reduce((total, day) => total + day.classes.length, 
 // gold text and button about 8:1, so every line in the banner clears AA.
 const RECITAL_GREEN = '#061f16'
 
+// Light blue for the Spring 2027 registration banner (studio, 2026-12-11), with navy text
+// (#0b2545 on #bfe3ff is about 13:1).
+const SPRING_BLUE = '#bfe3ff'
+const SPRING_REGISTER_URL = 'https://studio.capitalcoredance.com/register/classes'
+
 const STATS = [
   { value: String(CLASS_COUNT), label: 'Classes a week' },
   { value: '12', label: 'Class styles' },
@@ -234,6 +239,37 @@ export default function Home() {
             </PrimaryAction>
           </div>
         </div>
+      </section>
+
+      {/* Spring 2027 registration banner, added 2026-12-11 under the recital banner. Light
+          blue, links to the portal's class registration. */}
+      <section
+        data-testid="spring-registration-banner"
+        aria-label="Spring 2027 registration is open"
+        className="px-6 lg:px-24 py-6 lg:py-7"
+        style={{ background: SPRING_BLUE }}
+      >
+        <a
+          href={SPRING_REGISTER_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="spring-registration-link"
+          className="max-w-[1440px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-8 group"
+          style={{ color: '#0b2545' }}
+        >
+          <div>
+            <div className="font-body font-bold text-[12px] tracking-[0.3em] uppercase mb-1">Spring 2027</div>
+            <div className="font-display uppercase text-[26px] sm:text-[32px] leading-none">
+              Spring registration is now open
+            </div>
+            <p className="font-body text-[15px] mt-2 mb-0">
+              Classes begin the week of January 10. Schedule subject to change.
+            </p>
+          </div>
+          <span className="flex-none font-body font-bold text-[15px] px-6 py-3 text-white transition-opacity group-hover:opacity-90" style={{ background: '#0b2545' }}>
+            Register now &rarr;
+          </span>
+        </a>
       </section>
 
       {/* Link blocks — programmes plus Birthdays / Adult Classes / Contact */}

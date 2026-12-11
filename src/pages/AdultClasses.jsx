@@ -123,7 +123,7 @@ export default function AdultClasses() {
         // until 2026-09-02, after Femme Flair had come off the schedule entirely — a
         // meta description advertising a class that no longer runs. Re-check it
         // whenever the adult line-up changes.
-        description="Evening dance classes for adults 16+ in Midlothian, VA — Ballet/Tech and Contemporary on Fridays. $85 a month for one 45-minute class, or $25 to drop into any class. Beginner-friendly, no experience necessary, first class always free."
+        description="Evening dance classes for adults 16+ in Midlothian, VA — Contemporary on Fridays. $85 a month for one 45-minute class, or $25 to drop into any class. Beginner-friendly, no experience necessary, first class always free."
         canonical="/adult-classes"
         jsonLd={ADULT_CLASSES_JSON_LD}
       />
@@ -142,7 +142,7 @@ export default function AdultClasses() {
         clipStart={22}
         actions={
           <>
-            <PrimaryAction href={PORTAL_REGISTER_URL}>Register for Fall →</PrimaryAction>
+            <PrimaryAction href={PORTAL_REGISTER_URL}>Register →</PrimaryAction>
             <GhostAction to="/contact">Ask us a question</GhostAction>
           </>
         }
@@ -229,7 +229,7 @@ export default function AdultClasses() {
           </div>
 
           <p className="font-body text-mist-500 text-xs mt-8 text-center">
-            Days, times and prices are from the Fall 2026 schedule. See the{' '}
+            Days, times and prices are from the Spring 2027 schedule, which is subject to change. See the{' '}
             <Link to="/classes" className="font-semibold hover:underline" style={{ color: textAccent(ACCENT) }}>
               full schedule
             </Link>{' '}
@@ -364,7 +364,7 @@ export default function AdultClasses() {
         body="Your first class is always free — no commitment, no experience required."
         action={
           <div className="flex flex-col sm:flex-row gap-3">
-            <InverseAction href={PORTAL_REGISTER_URL}>Register for Fall →</InverseAction>
+            <InverseAction href={PORTAL_REGISTER_URL}>Register →</InverseAction>
             {/* Renamed from "Ask Us a Question" 2026-08-13. The band's headline offers a
                 free class, so the action beside it should be the way to take that offer
                 up, not a generic enquiry. Same destination, honest label. */}

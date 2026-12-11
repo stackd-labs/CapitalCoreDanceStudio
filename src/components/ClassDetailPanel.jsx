@@ -18,6 +18,7 @@ const PROGRAM_STYLES = {
   technique: 'bg-core-orange/15 text-core-orange',
   specialty: 'bg-core-pink/15 text-core-pink',
   'adult-core': 'bg-core-gold/15 text-core-gold',
+  competition: 'bg-core-red/15 text-core-red',
 }
 
 const PROGRAMS_BY_VALUE = Object.fromEntries(PROGRAMS.map((p) => [p.value, p]))
@@ -83,7 +84,7 @@ export default function ClassDetailPanel({ classInfo, onClose, accent = DEFAULT_
 
   if (!classInfo) return null
 
-  const { name, day, time, ages, infoKey, program } = classInfo
+  const { name, day, time, ages, infoKey, program, instructor } = classInfo
   const info = getClassInfo(infoKey)
   const tier = PROGRAMS_BY_VALUE[program]
 
@@ -120,6 +121,9 @@ export default function ClassDetailPanel({ classInfo, onClose, accent = DEFAULT_
               </span>
             )}
             <span className="font-body text-mist-400 text-sm">{ages}</span>
+            {instructor && (
+              <span className="font-body text-mist-300 text-sm">· with {instructor}</span>
+            )}
           </div>
           {tier && (
             <p data-testid="program-blurb" className="font-body text-mist-500 text-xs mt-2 leading-relaxed">
@@ -145,13 +149,13 @@ export default function ClassDetailPanel({ classInfo, onClose, accent = DEFAULT_
           </button>
           <a
             ref={registerRef}
-            href={PORTAL_REGISTER_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={program === 'competition' ? '/dance-company' : PORTAL_REGISTER_URL}
+            target={program === 'competition' ? undefined : '_blank'}
+            rel={program === 'competition' ? undefined : 'noopener noreferrer'}
             className="font-body text-sm font-bold px-5 py-2.5 transition-opacity hover:opacity-90"
             style={{ background: accent, color: onAccent(accent) }}
           >
-            Register for Fall →
+            {program === 'competition' ? 'About the team →' : 'Register →'}
           </a>
         </div>
       </div>

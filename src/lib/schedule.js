@@ -80,9 +80,16 @@ export const PROGRAMS = [
     level: 'All Levels',
     blurb: 'Evening classes for adults 16+, whatever your experience — first class always free.',
   },
+  {
+    value: 'competition',
+    label: 'Competition Team',
+    ages: 'Team',
+    level: 'Team members',
+    blurb: 'The Capital Core Dance Company, our youth performance and competition team. To apply, email info@capitalcoredance.com.',
+  },
 ]
 
-// Fall 2026 schedule (Aug 24 – Dec 18).
+// Spring 2027 schedule (updated 2026-12-11). Was Fall 2026 (Aug 24 – Dec 18).
 //
 // ── REBUILT 2026-09-02 ────────────────────────────────────────────────────────
 // The studio reworked the whole week. This file and print/class-schedule.html were
@@ -137,38 +144,26 @@ export const SCHEDULE = [
       // description (merged 2026-08-04). The ballet/hip hop combos are separate.
       { name: 'Core Hip Hop & Breakdancing', time: '5:30 – 6:15 PM', start: '17:30', end: '18:15', infoKey: 'Core Hip Hop & Breakdancing', program: 'core', ages: 'Ages 5+', ageGroups: ['kids', 'teen'], category: 'hiphop', studio: 'B', instructor: 'Ms. Adelle' },
       { name: 'Core Contemporary & Jazz', time: '6:15 – 7:00 PM', start: '18:15', end: '19:00', infoKey: 'Core Contemporary & Jazz', program: 'core', ages: 'Ages 5+', ageGroups: ['kids', 'teen'], category: 'jazz-acro', studio: 'B', instructor: 'Ms. Adelle' },
-      // Renamed from 'Core Plus Ballet & Contemporary' on 2026-09-02. The infoKey
-      // deliberately does NOT follow the name: it is the same class with the same
-      // description, and repointing it would have orphaned the studio's own copy.
-      // ⚠ Still program 'core-plus' at 8+. The studio asked for a rename, not a
-      // re-audience — but 'Tech' named the Technique tier on Tumble Tech, so the
-      // name now implies a tier this class does not have. Unresolved.
-      { name: 'Ballet Tech', time: '7:00 – 7:45 PM', start: '19:00', end: '19:45', infoKey: 'Core Plus Ballet & Contemporary', program: 'core-plus', ages: 'Ages 8+', ageGroups: ['kids', 'teen'], category: 'ballet', studio: 'B', instructor: 'Ms. Jillian' },
     ],
   },
   {
     day: 'Tuesday',
+    // Spring 2027 (studio, 2026-12-11): Tuesday reworked. Core Ballet & Hip Hop moved to
+    // Wednesday 6:00; Musical Theatre moved up to 5:15; the Competition Team practises 6-8
+
     classes: [
-      { name: 'Tiny Core Ballet & Hip Hop', time: '5:00 – 5:30 PM', start: '17:00', end: '17:30', infoKey: 'Tiny Core Ballet & Hip Hop', program: 'tiny-core', ages: 'Ages 2–5', ageGroups: ['tiny'], category: 'tiny', studio: 'B', instructor: 'Ms. Jillian' },
-      { name: 'Core Ballet & Hip Hop', time: '5:30 – 6:15 PM', start: '17:30', end: '18:15', infoKey: 'Core Ballet & Hip Hop', program: 'core', ages: 'Ages 5+', ageGroups: ['kids', 'teen'], category: 'ballet', studio: 'B', instructor: 'Ms. Jillian' },
-      // Moved here from Wednesday 6:45 on 2026-09-02, taking the slot Core
-      // Contemporary & Jazz had. 'All Ages' per the flyer, but ageGroups deliberately
-      // stays kids/teen: adding 'adult' would surface Musical Theatre under the Adult
-      // age filter, which is not what the studio means by "all ages".
-      { name: 'Musical Theatre', time: '6:15 – 7:00 PM', start: '18:15', end: '19:00', infoKey: 'Musical Theatre', program: 'specialty', ages: 'All Ages', ageGroups: ['kids', 'teen'], category: 'musical-theatre', studio: 'B', instructor: 'Ms. Hannah' },
+      { name: 'Musical Theatre', time: '5:15 – 6:00 PM', start: '17:15', end: '18:00', infoKey: 'Musical Theatre', program: 'specialty', ages: 'All Ages', ageGroups: ['kids', 'teen'], category: 'musical-theatre', studio: 'B', instructor: 'Ms. Hannah' },
+      // Comp team practice: taken off 2026-12-11, put back the same day at the studio's request.
+      { name: 'Comp Team Practice', time: '6:00 – 8:00 PM', start: '18:00', end: '20:00', infoKey: 'Comp Team Practice', program: 'competition', ages: 'Team members', ageGroups: ['kids', 'teen'], category: 'competition', studio: 'A', instructor: 'Ms. Jillian, Ms. Kendall & Mr. Yul' },
     ],
   },
   {
     day: 'Wednesday',
     classes: [
       { name: 'Tiny Core Ballet & Tap', time: '5:30 – 6:00 PM', start: '17:30', end: '18:00', infoKey: 'Tiny Core Ballet & Tap', program: 'tiny-core', ages: 'Ages 2–5', ageGroups: ['tiny'], category: 'tiny', studio: 'B', instructor: 'Ms. Jillian' },
-      // Ms. Jillian is covering while Ms. Savannah is out, which leaves Savannah with
-      // no class on the schedule. Put her back here when she returns.
-      { name: 'Core Hip Hop & Breakdancing', time: '6:00 – 6:45 PM', start: '18:00', end: '18:45', infoKey: 'Core Hip Hop & Breakdancing', program: 'core', ages: 'Ages 5+', ageGroups: ['kids', 'teen'], category: 'hiphop', studio: 'B', instructor: 'Ms. Jillian' },
-      // Moved from Thursday 6:45 and LENGTHENED 30 → 45 minutes to fill the slot
-      // Musical Theatre vacated, which keeps the evening gapless into Adult Pom.
-      // Replaced Pom Cheer in this slot 2026-10-10. Ages 6-17 is a hard window on the portal form.
-      { name: 'Majorette', time: '6:45 – 7:30 PM', start: '18:45', end: '19:30', infoKey: 'Majorette', program: 'specialty', ages: 'Ages 6–17', ageGroups: ['kids', 'teen'], category: 'tumble-cheer', studio: 'B', instructor: 'Ms. Milan' },
+      // Spring 2027: was Core Hip Hop & Breakdancing; now Ballet & Hip Hop (moved off Tuesday).
+      { name: 'Core Ballet & Hip Hop', time: '6:00 – 6:45 PM', start: '18:00', end: '18:45', infoKey: 'Core Ballet & Hip Hop', program: 'core', ages: 'Ages 5+', ageGroups: ['kids', 'teen'], category: 'ballet', studio: 'B', instructor: 'Ms. Jillian' },
+      // Majorette off for Spring 2027 (studio, 2026-12-11).
       // Adult class names already lead with "Adult", so they are not additionally
       // prefixed with their "Adult Core" tier.
       // Adult Pom (Wed 7:30 – 8:15 PM, Ms. Kendall) taken off 2026-10-14 at the studio's request;
@@ -181,35 +176,21 @@ export const SCHEDULE = [
     classes: [
       { name: 'Core Ballet & Jazz', time: '5:15 – 6:00 PM', start: '17:15', end: '18:00', infoKey: 'Core Ballet & Jazz', program: 'core', ages: 'Ages 5+', ageGroups: ['kids', 'teen'], category: 'ballet', studio: 'B', instructor: 'Ms. Kendall' },
       { name: 'Core Ballet & Tap', time: '6:00 – 6:45 PM', start: '18:00', end: '18:45', infoKey: 'Core Ballet & Tap', program: 'core', ages: 'Ages 5+', ageGroups: ['kids', 'teen'], category: 'ballet', studio: 'B', instructor: 'Ms. Kendall' },
-      // Both Acro classes moved here from Monday. They first landed in the 30- and
-      // 45-minute slots Pom Cheer and Tumble Tech had left; the studio set them BOTH
-      // TO 45 MINUTES back to back on 2026-09-02, which pushes the evening to 8:15.
-      //
-      // Tuition goes by length (src/lib/tuition.js), so of the two only one is
-      // repriced by the move:
-      //   Core Acro & Jazz          45 → 45 min   $85 unchanged
-      //   Core Plus Acro & Lyrical  60 → 45 min   $105 → $85
-      //
-      // Side effect worth keeping: Mr. Yul now has 30 minutes between the Dance
-      // Company session ending at 7:00 in Studio A and this class at 7:30, where the
-      // earlier 7:15 start gave him fifteen.
-      { name: 'Core Acro & Jazz', time: '6:45 – 7:30 PM', start: '18:45', end: '19:30', infoKey: 'Core Acro & Jazz', program: 'core', ages: 'Ages 5+', ageGroups: ['kids', 'teen'], category: 'jazz-acro', studio: 'B', instructor: 'Ms. Kendall & Ms. Milan' },
-      { name: 'Core Plus Acro & Lyrical', time: '7:30 – 8:15 PM', start: '19:30', end: '20:15', infoKey: 'Core Plus Acro & Lyrical', program: 'core-plus', ages: 'Ages 8+', ageGroups: ['kids', 'teen'], category: 'lyrical-contemp', studio: 'B', instructor: 'Mr. Yul & Ms. Milan' },
+      // Both Acro classes off for Spring 2027 (studio, 2026-12-11). Acro Tech added back the same
+      // day in Core Acro & Jazz's old slot, PENDING, Ms. Milan only.
+      { name: 'Acro Tech (Pending)', time: '6:45 – 7:30 PM', start: '18:45', end: '19:30', infoKey: 'Acro Tech', program: 'core', ages: 'Ages 5+', ageGroups: ['kids', 'teen'], category: 'jazz-acro', studio: 'B', instructor: 'Ms. Milan' },
     ],
   },
   {
     day: 'Friday',
     classes: [
-      { name: 'Core Ballet & Modern', time: '5:30 – 6:15 PM', start: '17:30', end: '18:15', infoKey: 'Core Ballet & Modern', program: 'core', ages: 'Ages 5+', ageGroups: ['kids', 'teen'], category: 'ballet', studio: 'B', instructor: 'Mr. Yul' },
+      { name: 'Core Contemporary & Modern', time: '5:30 – 6:15 PM', start: '17:30', end: '18:15', infoKey: 'Core Contemporary & Modern', program: 'core', ages: 'Ages 5+', ageGroups: ['kids', 'teen'], category: 'ballet', studio: 'B', instructor: 'Ms. Savannah' },
       // The two Friday adult classes swapped times on 2026-10-08 (participants told):
       // Contemporary is now 6:15, Ballet/Tech 7:00. The portal's classes table has the
       // same swap. Contemporary was shortened from 7:00 – 8:00 PM on 2026-08-10 to
       // match the studio's Full Class Schedule flyer (45 minutes like the others).
-      { name: 'Adult Contemporary', time: '6:15 – 7:00 PM', start: '18:15', end: '19:00', infoKey: 'Adult Contemporary', program: 'adult-core', ages: 'Ages 16+ · Adult', ageGroups: ['adult'], category: 'adult', studio: 'B', instructor: 'Mr. Yul' },
-      // New 2026-09-02, in the slot Core Plus Lyrical & Contemporary left. Named to
-      // the studio's own adult pattern. No CLASS_INFO entry yet — the detail panel
-      // renders without a description rather than inventing one.
-      { name: 'Adult Ballet/Tech', time: '7:00 – 7:45 PM', start: '19:00', end: '19:45', infoKey: 'Adult Ballet/Tech', program: 'adult-core', ages: 'Ages 16+ · Adult', ageGroups: ['adult'], category: 'adult', studio: 'B', instructor: 'Mr. Yul' },
+      { name: 'Adult Contemporary', time: '6:15 – 7:00 PM', start: '18:15', end: '19:00', infoKey: 'Adult Contemporary', program: 'adult-core', ages: 'Ages 16+ · Adult', ageGroups: ['adult'], category: 'adult', studio: 'B', instructor: 'Ms. Savannah' },
+      // Adult Ballet/Tech off for Spring 2027 (studio, 2026-12-11).
     ],
   },
 ]

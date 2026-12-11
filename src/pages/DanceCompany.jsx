@@ -1,5 +1,4 @@
 import { textAccent } from '../lib/accentContrast'
-import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
@@ -20,7 +19,11 @@ const RED = '#e01515'
 // every action here goes to Contact — an interim, at the studio's request 2026-08-17,
 // until they build a dedicated "join the company" form. Swap this one constant when it
 // exists; nothing else on the page hardcodes a destination.
-const JOIN_PATH = '/contact'
+
+// 2026-12-11, at the studio's request: the page is now mostly information, and families
+// who want to join apply by EMAIL. No form, no audition process is promised.
+const APPLY_EMAIL = 'info@capitalcoredance.com'
+const APPLY_HREF = `mailto:${APPLY_EMAIL}?subject=${encodeURIComponent('Dance Company application')}`
 
 const MARQUEE = ['Train', 'Grow', 'Belong', 'Shine', 'Perform', 'Rise']
 
@@ -140,7 +143,7 @@ export default function DanceCompany() {
         title="Capital Core Dance Company | Competition &amp; Performance Team – Midlothian, VA"
         /* The August 10–13 clinic was named here until 2026-08-17. A search result
            advertising a finished event is the same defect as the on-page dates. */
-        description="The Capital Core Dance Company is the youth performance and competition program at Capital Core Dance Studio in Midlothian, VA. Bold, beginner-friendly, family-first, ages 6+. Join our founding 2026/2027 season, led by director Yul Tyler Jr."
+        description="The Capital Core Dance Company is the youth performance and competition program at Capital Core Dance Studio in Midlothian, VA. Beginner-friendly, family-first, ages 6+, led by director Yul Tyler Jr. Practice is Tuesdays 6 to 8 PM. Email us to apply."
         canonical="/dance-company"
         jsonLd={[simpleBreadcrumb('Dance Company', '/dance-company')]}
       />
@@ -151,15 +154,15 @@ export default function DanceCompany() {
         eyebrow="Founding Season · 2026 – 2027"
         title={['Dance', [{ text: 'company', accent: RED }]]}
         tagline="Where passion meets purpose"
-        body="Become a founding member of the Capital Core Dance Company — relentless training, fearless performances, and a family-first culture where every dancer is built to shine."
+        body="The Capital Core Dance Company is our youth performance and competition team: strong training, real performances, and a family-first culture where every dancer is built to shine."
         photoCaption="Company on stage"
         photoSrc="/dance-company-hero.jpg"
         photoAlt="Capital Core Dance Company dancers in navy costumes performing on stage under theatre lights"
         clipStart={22}
         actions={
           <>
-            <PrimaryAction to={JOIN_PATH}>Join the company</PrimaryAction>
-            <GhostAction href="#founding-clinic">Missed the clinic?</GhostAction>
+            <PrimaryAction href="#join">How to apply</PrimaryAction>
+            <GhostAction href="#practice">Practice schedule</GhostAction>
           </>
         }
       />
@@ -361,40 +364,48 @@ export default function DanceCompany() {
           </div>
         </section>
 
-        {/* ── Missed the clinic (split · flyer kept) ──────────────────── */}
-        {/* Flipped from bg-ink-deep to bg-ink-base when the tuition section was inserted
-            above it, so the page keeps alternating bands rather than running two
-            near-identical navies together. */}
-        <section id="founding-clinic" className="bg-ink-base px-6 lg:px-24 py-16 lg:py-20 scroll-mt-24">
-          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-            <img
-              src="/flyer-comp-team.png"
-              alt="Competition Team Building Clinic — founding season auditions August 10 to 13, ages 6+, $80 per dancer, led by director Yul Tyler — Capital Core Dance Studio"
-              className="w-full shadow-2xl border border-white/20"
-            />
+        {/* ── Practice (navy · split) ─ added 2026-12-11 ────────────────── */}
+        <section id="practice" className="bg-ink-base px-6 lg:px-24 py-16 lg:py-20 scroll-mt-24">
+          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-start">
+            <Heading kicker="Practice" title="Tuesdays, 6:00 to 8:00 PM" />
             <div>
-              <Kicker>Founding Season</Kicker>
-              <h2 className="font-display uppercase text-4xl sm:text-5xl leading-[0.95] mb-4 text-balance text-white">
-                Missed the clinic?
-              </h2>
-              {/* Deliberately promises no second clinic, no waitlist and no placement
-                  decision — none of that has been published. It says the only thing that
-                  is true: get in touch and the studio picks it up from there. */}
-              <p className="text-mist-300 text-base leading-relaxed mb-8">
-                The founding-season Team Building Clinic has wrapped. If your dancer still wants to
-                be part of the Capital Core Dance Company, send us a message and we will get back to
-                you about joining. No competition experience needed — beginners are welcome.
+              <p className="text-mist-300 text-base leading-relaxed mb-4">
+                Company practice is every Tuesday from 6:00 to 8:00 PM at the studio. The spring
+                session begins the week of January 10.
               </p>
-              {/* A router Link, not an <a>: /contact is an internal route and a plain
-                  anchor would trigger a full page reload out of the SPA. */}
-              <Link
-                to={JOIN_PATH}
-                data-testid="missed-clinic-cta"
+              <p className="text-mist-400 text-sm leading-relaxed">
+                The practice schedule is subject to change. Company families are told about any
+                changes directly.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ── How to apply (email only) ─ replaced the founding clinic section 2026-12-11.
+            The clinic flyer and copy are recoverable from git history. */}
+        <section id="join" className="bg-ink-deep px-6 lg:px-24 py-16 lg:py-20 scroll-mt-24">
+          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-start">
+            <Heading kicker="Joining the Company" title="Interested in joining?" />
+            <div>
+              <p className="text-mist-300 text-base leading-relaxed mb-4">
+                If your dancer would like to apply to join the Capital Core Dance Company, email us at{' '}
+                <a href={APPLY_HREF} className="font-semibold text-white underline underline-offset-2">
+                  {APPLY_EMAIL}
+                </a>
+                . Please include your dancer&rsquo;s name, age, and any dance experience, and we will get
+                back to you.
+              </p>
+              <p className="text-mist-400 text-sm leading-relaxed mb-8">
+                No competition experience needed. Beginners are welcome.
+              </p>
+              <a
+                href={APPLY_HREF}
+                data-testid="apply-email-cta"
                 className="block w-full text-white text-center font-bold py-3.5 rounded-sm transition-transform hover:-translate-y-0.5"
                 style={{ background: RED }}
               >
-                Get in touch
-              </Link>
+                Email us to apply
+              </a>
             </div>
           </div>
         </section>
@@ -403,17 +414,17 @@ export default function DanceCompany() {
         <section className="relative overflow-hidden bg-ink-base text-white text-center px-6 py-24">
           <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse at 50% 120%, ${RED}, transparent 55%)`, opacity: 0.35 }} />
           <div className="relative max-w-2xl mx-auto">
-            <Kicker>Join Our Founding Season</Kicker>
+            <Kicker>Capital Core Dance Company</Kicker>
             <h2 className="font-display uppercase text-5xl sm:text-7xl leading-[0.85] mb-6">
               Train. Grow. <span style={{ color: textAccent(RED) }}>Belong.</span>
             </h2>
             <p className="text-mist-300 text-base leading-relaxed mb-10">
               If your dancer is ready to grow, perform, and be part of a team that values excellence,
-              confidence, and character — we'd love to welcome you to the Capital Core Dance Company.
+              confidence, and character, email us at {APPLY_EMAIL} to apply.
             </p>
-            <Link to={JOIN_PATH} className="inline-block text-white font-bold px-10 py-4 rounded-sm text-lg transition-transform hover:-translate-y-0.5" style={{ background: RED }}>
-              Become a founding member
-            </Link>
+            <a href={APPLY_HREF} className="inline-block text-white font-bold px-10 py-4 rounded-sm text-lg transition-transform hover:-translate-y-0.5" style={{ background: RED }}>
+              Email us to apply
+            </a>
           </div>
         </section>
       </div>

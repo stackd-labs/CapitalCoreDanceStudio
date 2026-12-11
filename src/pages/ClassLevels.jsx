@@ -7,7 +7,7 @@ import Hero from '../components/Hero'
 import { Kicker, SectionHeading, PrimaryAction, GhostAction, CtaBand, InverseAction } from '../components/blocks'
 import { simpleBreadcrumb } from '../lib/schema'
 import { getClassInfo } from '../lib/classInfo'
-import { PROGRAMS } from '../lib/schedule'
+import { PROGRAMS, SCHEDULE } from '../lib/schedule'
 import { ACCENTS } from '../lib/pageAccents'
 
 // Converted to the redesign 2026-08-11. There is no mockup for this page — it is not one
@@ -28,6 +28,11 @@ const PORTAL_REGISTER_URL = 'https://studio.capitalcoredance.com/register/classe
 // the keys below index into it. There is deliberately no Advanced group.
 const PROGRAMS_BY_VALUE = Object.fromEntries(PROGRAMS.map((p) => [p.value, p]))
 
+// Only classes that are on the current schedule are shown (studio, 2026-12-11, Spring
+// 2027). The lists below are the full catalogue; a class that comes back onto
+// schedule.js reappears here with no other change, and a tier left empty drops out.
+const ON_SCHEDULE = new Set(SCHEDULE.flatMap(({ classes }) => classes.map((c) => c.infoKey)))
+
 const CLASS_GROUPS = [
   {
     program: 'tiny-core',
@@ -40,6 +45,8 @@ const CLASS_GROUPS = [
       'Core Ballet & Hip Hop',
       'Core Ballet & Tap',
       'Core Ballet & Modern',
+      'Core Contemporary & Modern',
+      'Acro Tech',
       'Core Acro & Jazz',
       'Core Contemporary & Jazz',
       'Core Hip Hop & Breakdancing',
@@ -69,10 +76,15 @@ const CLASS_GROUPS = [
     program: 'specialty',
     // Overridden: Musical Theatre is all ages but Majorette is 6 to 17, so the group header
     // must not promise one age range for both. Each class card carries its own.
+    // Only when more than one is on the schedule, since Musical Theatre alone is all ages.
     ages: 'Ages vary by class',
     infoKeys: ['Musical Theatre', 'Majorette'],
   },
 ]
+  .map((g) => {
+    const infoKeys = g.infoKeys.filter((k) => ON_SCHEDULE.has(k))
+    return { ...g, infoKeys, ages: infoKeys.length > 1 ? g.ages : undefined }
+  })
   .filter(({ infoKeys }) => infoKeys.length > 0)
   .map(({ program, ages, infoKeys }) => {
     const tier = PROGRAMS_BY_VALUE[program]
@@ -95,9 +107,8 @@ const CLASS_GROUPS = [
 // Adapted from the studio's own copy, reworded 2026-08-10 for the Core vocabulary.
 const IMPORTANT_INFO = [
   'Tiny Core classes are designed for dancers ages 2–5.',
-  'Core and Core Plus are both beginner–novice — whether this is a dancer’s first class ever or their return after time away. Core starts at age 5, Core Plus at age 8, so older dancers starting out learn with their own age group.',
-  'Core Elite is intermediate–advanced, for dancers who have built their foundation. Placement is by instructor recommendation.',
-  'Adult, Tumble Tech, Majorette, and Musical Theatre classes welcome dancers of all experience levels.',
+  'Core classes are beginner–novice, for ages 5 and up — whether this is a dancer’s first class ever or their return after time away.',
+  'Adult and Musical Theatre classes welcome dancers of all experience levels.',
   'Class placement recommendations may be made by instructors to ensure every dancer is in the class that best supports their growth.',
 ]
 
@@ -132,7 +143,7 @@ export default function ClassLevels() {
     <div className="min-h-screen flex flex-col bg-ink-base">
       <SEO
         title="Dance Class Descriptions &amp; Levels | Capital Core Dance Studio — Midlothian, VA"
-        description="Which dance class fits your dancer? Full class descriptions for Capital Core Dance Studio in Midlothian, VA — Tiny Core (ages 2–5), Core (ages 5+), Core Plus (ages 8+), Technique, and Specialty classes including Musical Theatre and Majorette. Adult classes (16+) have their own page."
+        description="Which dance class fits your dancer? Full class descriptions for Capital Core Dance Studio in Midlothian, VA — Tiny Core (ages 2–5), Core (ages 5+), and Musical Theatre. Adult classes (16+) have their own page."
         canonical="/class-levels"
         jsonLd={CLASS_LEVELS_JSON_LD}
       />
@@ -142,7 +153,7 @@ export default function ClassLevels() {
       <Hero
         eyebrow="Ages 2 through 17"
         title={['Class', [{ text: 'levels', accent: ACCENT }]]}
-        tagline="Tiny Core · Core · Core Plus"
+        tagline="Tiny Core · Core · Specialty"
         body="What every class involves, and who it's for — so you can find the right fit before you register. Adult classes have their own page."
         photoSrc="/class-levels-hero.jpg"
         photoAlt="Young dancers in leotards and ballet shoes holding a pose with one arm raised in a mirrored studio at Capital Core Dance"
@@ -240,10 +251,10 @@ export default function ClassLevels() {
         body="Your first class is always free — come try one and we'll help you place them."
         action={
           <div className="flex flex-col sm:flex-row gap-3">
-            <InverseAction to="/classes">See the Fall Schedule</InverseAction>
+            <InverseAction to="/classes">See the Spring Schedule</InverseAction>
             {/* Kept from the pre-redesign page: a parent who has just worked out which
                 class fits should be able to register without hunting for the link. */}
-            <InverseAction href={PORTAL_REGISTER_URL}>Register for Fall →</InverseAction>
+            <InverseAction href={PORTAL_REGISTER_URL}>Register →</InverseAction>
           </div>
         }
       />

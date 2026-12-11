@@ -31,6 +31,15 @@ export const CLASS_INFO = {
   'Core Ballet & Modern': {
     description: 'Explore both classical ballet and creative modern dance. Students learn proper technique while developing body awareness, expression, flexibility, and artistry.',
   },
+  // Spring 2027 (studio, 2026-12-11): Friday's Core Ballet & Modern became Contemporary &
+  // Modern, and Thursday got Acro Tech (pending). Copy adapted from the studio's own
+  // Ballet & Modern and Acro & Jazz descriptions.
+  'Core Contemporary & Modern': {
+    description: 'Explore expressive contemporary movement and creative modern dance. Students develop body awareness, expression, flexibility, and artistry.',
+  },
+  'Acro Tech': {
+    description: 'A skill-focused acrobatics class. Dancers build strength, flexibility, coordination, balance, and confidence.',
+  },
   'Core Acro & Jazz': {
     description: 'A high-energy class introducing dancers to basic acrobatics alongside exciting jazz movement. Students build strength, flexibility, coordination, balance, and confidence.',
   },

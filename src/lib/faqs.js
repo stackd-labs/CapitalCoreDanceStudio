@@ -28,7 +28,7 @@ export const FAQS = [
         // one thing. The careers page is hiring an Irish instructor and says plainly that
         // the class is not on the schedule yet; when it lands, add it to
         // src/lib/schedule.js first and let the rest follow from there.
-        a: 'On the Fall schedule: ballet, tap, jazz, hip hop, contemporary, lyrical, modern, acro, tumbling, breakdancing, musical theatre and pom/cheer — mostly taught as two-style combination classes. On top of that we run Little Movers for ages 0–5, adult evening classes for 16 and up, and the Dance Company for our competition dancers.',
+        a: 'On the Spring 2027 schedule: ballet, tap, jazz, hip hop, contemporary, modern, tumbling, breakdancing and musical theatre — mostly taught as two-style combination classes. The schedule is subject to change. On top of that we run Little Movers for ages 0–5, adult evening classes for 16 and up, and the Dance Company for our competition dancers.',
       },
       {
         q: 'What ages do you teach?',

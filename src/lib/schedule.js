@@ -160,7 +160,7 @@ export const SCHEDULE = [
   {
     day: 'Wednesday',
     classes: [
-      { name: 'Tiny Core Ballet & Tap', time: '5:30 – 6:00 PM', start: '17:30', end: '18:00', infoKey: 'Tiny Core Ballet & Tap', program: 'tiny-core', ages: 'Ages 2–5', ageGroups: ['tiny'], category: 'tiny', studio: 'B', instructor: 'Ms. Jillian' },
+      { name: 'Tiny Core Ballet & Tap', time: '5:30 – 6:00 PM', start: '17:30', end: '18:00', infoKey: 'Tiny Core Ballet & Tap', program: 'tiny-core', ages: 'Ages 2–5', ageGroups: ['tiny'], category: 'tiny', studio: 'B', instructor: 'Ms. Jillian & Ms. Hannah' },
       // Spring 2027: was Core Hip Hop & Breakdancing; now Ballet & Hip Hop (moved off Tuesday).
       { name: 'Core Ballet & Hip Hop', time: '6:00 – 6:45 PM', start: '18:00', end: '18:45', infoKey: 'Core Ballet & Hip Hop', program: 'core', ages: 'Ages 5+', ageGroups: ['kids', 'teen'], category: 'ballet', studio: 'B', instructor: 'Ms. Jillian' },
       // Majorette off for Spring 2027 (studio, 2026-12-11).
@@ -184,7 +184,7 @@ export const SCHEDULE = [
   {
     day: 'Friday',
     classes: [
-      { name: 'Core Contemporary & Modern', time: '5:30 – 6:15 PM', start: '17:30', end: '18:15', infoKey: 'Core Contemporary & Modern', program: 'core', ages: 'Ages 5+', ageGroups: ['kids', 'teen'], category: 'ballet', studio: 'B', instructor: 'Ms. Savannah' },
+      { name: 'Flow Art Hula Hoop & Contemporary Dance', time: '5:30 – 6:15 PM', start: '17:30', end: '18:15', infoKey: 'Core Contemporary & Modern', program: 'core', ages: 'Ages 5+', ageGroups: ['kids', 'teen'], category: 'ballet', studio: 'B', instructor: 'Ms. Savannah' },
       // The two Friday adult classes swapped times on 2026-10-08 (participants told):
       // Contemporary is now 6:15, Ballet/Tech 7:00. The portal's classes table has the
       // same swap. Contemporary was shortened from 7:00 – 8:00 PM on 2026-08-10 to

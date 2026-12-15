@@ -57,7 +57,7 @@ const VOLUNTEER_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfgwuYcj4eoHVu3P
 
 const WEEKEND = [
   ['Dress rehearsal', 'Friday, December 18, 6:00 to 8:30 PM at Powhatan Middle School. Dancers arrive by 6:15 PM.'],
-  ['Show day', 'Saturday, December 19. Dancers arrive between 12:30 and 1:00 PM and go to the dancer check-in table. The show starts at 2:00 PM.'],
+  ['Show day', 'Saturday, December 19. Dancers arrive between 12:45 and 1:15 PM and go to the dancer check-in table. The show starts at 2:00 PM.'],
 ]
 
 const RECITAL_JSON_LD = [

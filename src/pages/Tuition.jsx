@@ -24,15 +24,9 @@ import { onAccent, textAccent } from '../lib/accentContrast'
 // here is illustrative. Recoloured from the mockup's purple to mint 2026-08-13.
 const ACCENT = ACCENTS.mint
 
-// Fall dates match the schedule on the Classes page (Aug 24 – Dec 18). Both
-// end-of-semester performance dates are tentative until the studio confirms them.
+// Spring dates match the Classes page (Jan 11 – May 21). Fall 2026 was taken off
+// 2026-12-17 once it ended. The show date is tentative until the studio confirms it.
 const SEMESTERS = [
-  {
-    name: 'Fall Semester',
-    dates: 'August 24 – December 18, 2026',
-    showLabel: 'Recital',
-    showDate: 'December 19',
-  },
   {
     name: 'Spring Semester',
     dates: 'January 11 – May 21, 2027',
@@ -113,7 +107,7 @@ export default function Tuition() {
     <div className="min-h-screen flex flex-col bg-ink-base">
       <SEO
         title="Dance Class Tuition &amp; Fees | Capital Core Dance Studio – Midlothian, VA"
-        description="Transparent dance class pricing in Midlothian, VA. Monthly rates from $65 (30-min) to $150 (90-min) classes. Fall semester runs August 24 – December 18, 2026; spring runs January 11 – May 21, 2027. Registration fees and payment options explained."
+        description="Transparent dance class pricing in Midlothian, VA. Monthly rates from $65 (30-min) to $150 (90-min) classes. Spring semester runs January 11 – May 21, 2027. Registration fees and payment options explained."
         canonical="/tuition"
         jsonLd={simpleBreadcrumb('Tuition', '/tuition')}
       />
@@ -183,7 +177,7 @@ export default function Tuition() {
                     ) : (
                       <div className="flex gap-2.5">
                         <span style={{ color: textAccent(ACCENT) }}>—</span>
-                        <span>Longer-format classes — none on the Fall 2026 schedule.</span>
+                        <span>Longer-format classes — none on the Spring 2027 schedule.</span>
                       </div>
                     )}
                   </div>

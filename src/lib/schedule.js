@@ -1,4 +1,4 @@
-// Shared Fall class schedule constant, consumed by the Classes calendar page and
+// Shared class schedule constant (currently Spring 2027), consumed by the Classes calendar page and
 // the Adult Classes page. Kept out of the page components so the constant can be
 // imported anywhere without tripping react-refresh.
 
@@ -184,7 +184,8 @@ export const SCHEDULE = [
   {
     day: 'Friday',
     classes: [
-      { name: 'Flow Art Hula Hoop & Contemporary Dance', time: '5:30 – 6:15 PM', start: '17:30', end: '18:15', infoKey: 'Core Contemporary & Modern', program: 'core', ages: 'Ages 5+', ageGroups: ['kids', 'teen'], category: 'ballet', studio: 'B', instructor: 'Ms. Savannah' },
+      // Flow Art Hula Hoop & Contemporary Dance (Fri 5:30 – 6:15 PM, Ms. Savannah) taken off
+      // 2026-12-17 at the studio's request.
       // The two Friday adult classes swapped times on 2026-10-08 (participants told):
       // Contemporary is now 6:15, Ballet/Tech 7:00. The portal's classes table has the
       // same swap. Contemporary was shortened from 7:00 – 8:00 PM on 2026-08-10 to

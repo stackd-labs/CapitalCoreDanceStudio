@@ -45,7 +45,7 @@ const HOME_CARDS = [
     to: '/classes',
     name: 'Recreational',
     blurb:
-      'Ballet, jazz, hip hop, tap, contemporary, acro and tumble for ages 2 through adult. Fall registration is open.',
+      'Ballet, jazz, hip hop, tap, contemporary, acro and tumble for ages 2 through adult. Spring registration is open.',
     photoCaption: 'Rec class · photo',
     photoSrc: '/card-classes.jpg',
     photoAlt: 'Kids dance class at Capital Core Dance Studio in Midlothian, VA',
@@ -89,7 +89,7 @@ const HOME_CARDS = [
     to: '/adult-classes',
     name: 'Adult Classes',
     blurb:
-      'Evening classes for dancers 16 and up — Ballet/Tech and Contemporary. Beginner-friendly, and your first class is free.',
+      'Evening classes for dancers 16 and up. This spring: Adult Contemporary on Fridays. Beginner-friendly, and your first class is free.',
     photoCaption: 'Adult class · photo',
     photoSrc: '/card-adult-dance.jpg',
     photoAlt: 'Adult dancers in an evening class at Capital Core Dance Studio',
@@ -145,7 +145,7 @@ export default function Home() {
            string and the one on Blog.jsx were the two places still promising it.
            Little Movers and the Dance Company take its place — they are what the
            studio is actually selling. */
-        description="Capital Core Dance Studio offers ballet, hip hop, jazz, contemporary, and tap classes for babies through adults in Midlothian, VA. Year-round programs, Fall 2026 classes, Little Movers, adult evening classes, the Dance Company, and birthday parties. Serving Chesterfield County and Richmond."
+        description="Capital Core Dance Studio offers ballet, hip hop, jazz, contemporary, and tap classes for babies through adults in Midlothian, VA. Year-round programs, Spring 2027 classes, Little Movers, adult evening classes, the Dance Company, and birthday parties. Serving Chesterfield County and Richmond."
         canonical="/"
         jsonLd={localBusinessSchema}
       />

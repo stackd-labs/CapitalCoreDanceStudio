@@ -46,7 +46,7 @@ export const FAQS = [
         // but nothing on the Fall schedule actually runs that long — it is 4 classes at 30
         // minutes, 17 at 45 and 1 at 60 — so quoting 90 here promised a class we do not
         // currently teach. Re-check against the schedule when a term changes.
-        a: 'This Fall, classes run 30, 45 or 60 minutes — most are 45. Tiny Core classes for ages 2–5 are the 30-minute ones. Every class shows its exact time on the Classes page.',
+        a: 'This Spring, classes run 30 or 45 minutes — most are 45. Tiny Core classes for ages 2–5 are the 30-minute ones. Every class shows its exact time on the Classes page.',
       },
       {
         q: 'What is the Mini Series?',
@@ -83,7 +83,7 @@ export const FAQS = [
         q: 'When are your semesters?',
         // Spring was given as "January – June"; the Tuition page publishes it as ending
         // 21 May 2027.
-        a: 'Two semesters a year. Fall 2026 runs August 24 to December 18, and Spring 2027 runs January 11 to May 21. Once registered, dancers are locked into their classes and pricing for the semester.',
+        a: 'Two semesters a year: Fall (August to December) and Spring (January to May). Spring 2027 runs January 11 to May 21. Once registered, dancers are locked into their classes and pricing for the semester.',
       },
       {
         q: 'How do I pay?',
@@ -146,7 +146,7 @@ export const FAQS = [
       },
       {
         q: 'Which adult classes do you run?',
-        a: 'Adult Ballet/Tech and Adult Contemporary, each 45 minutes, on Friday evenings. You can take one or both.',
+        a: 'This spring it is Adult Contemporary, 45 minutes, on Friday evenings at 6:15.',
       },
       {
         q: 'How much do adult classes cost?',
@@ -171,7 +171,7 @@ export const FAQS = [
       },
       {
         q: 'How much is Dance Company tuition?',
-        a: 'One flat fee of $150 a month. That covers 3 hours of company practice each week plus up to 3 Capital Core dance classes, which are recommended rather than required — the allowance is part of the fee whether your dancer uses it or not. Any class beyond those three is charged as an additional fee at the normal monthly rate for its length.',
+        a: 'One flat fee of $150 a month. That covers 2 hours of company practice each week (Tuesdays 6 to 8 PM) plus up to 3 Capital Core dance classes, which are recommended rather than required — the allowance is part of the fee whether your dancer uses it or not. Any class beyond those three is charged as an additional fee at the normal monthly rate for its length.',
       },
       {
         q: 'Can my dancer still join the company this season?',

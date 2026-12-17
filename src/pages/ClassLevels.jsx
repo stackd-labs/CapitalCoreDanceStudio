@@ -212,7 +212,7 @@ export default function ClassLevels() {
                 Dancing as an adult?
               </p>
               <p className="font-body text-mist-400 text-sm">
-                Our 16+ evening classes have their own page — Ballet/Tech and Contemporary.
+                Our 16+ evening classes have their own page. This spring that is Adult Contemporary.
               </p>
             </div>
             <Link

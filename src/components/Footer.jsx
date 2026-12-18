@@ -147,6 +147,18 @@ export default function Footer() {
           <p className="text-mist-500 text-xs leading-[1.6] mt-2.5 max-w-[260px]">
             Sign in to enroll, pay tuition and book classes.
           </p>
+          {/* Staff shortcut to the password-gated recital ticket list / wristband check-in on the
+              portal (Chanel 2026-12-18). Quiet text link on purpose: it is for door staff, not
+              families, and the page itself asks for the staff password. */}
+          <a
+            href={`${PORTAL_URL}/ticket-list`}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="ticket-admin-link"
+            className="inline-block mt-3 text-xs font-semibold text-mist-300 underline underline-offset-4 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            Ticket admin
+          </a>
         </div>
 
         {LINK_COLUMNS.map(({ heading, links }) => (

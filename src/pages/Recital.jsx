@@ -30,6 +30,11 @@ const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
   `${VENUE.name}, ${VENUE.street}, ${VENUE.city}, ${VENUE.region} ${VENUE.postalCode}`,
 )}`
 
+// Show order (Chanel 2026-12-19): the "tree" version of the program as a PDF, plus a QR code
+// that opens that same PDF, so people at the show can scan it from a phone.
+const SHOW_ORDER_PDF = '/holiday-remix-2026-show-order.pdf'
+const SHOW_ORDER_QR = '/holiday-remix-2026-show-order-qr.png'
+
 const FACTS = [
   ['Date', 'Saturday, December 19, 2026'],
   ['Time', '2:00 PM'],
@@ -151,7 +156,39 @@ export default function Recital() {
         </div>
       </section>
 
-      <section id="tickets" className="bg-ink-base px-6 lg:px-24 py-16 lg:py-20 scroll-mt-24" aria-label="Tickets">
+      <section id="show-order" className="bg-ink-base px-6 lg:px-24 py-16 lg:py-20 scroll-mt-24" aria-label="Show order">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-[1fr_auto] gap-10 lg:gap-16 items-center">
+          <div>
+            <Kicker accent={ACCENT}>Show order</Kicker>
+            <SectionHeading className="text-white mb-5">Follow along at the show</SectionHeading>
+            <p className="font-body text-mist-300 text-[17px] leading-relaxed max-w-[60ch]">
+              See every routine in order, from our opening number to the finale. Open the show
+              order on your phone, or scan the QR code.
+            </p>
+            <div className="mt-8">
+              <PrimaryAction accent={ACCENT} href={SHOW_ORDER_PDF} target="_blank" rel="noopener noreferrer" data-testid="recital-show-order-pdf">
+                View the show order (PDF)
+              </PrimaryAction>
+            </div>
+          </div>
+          <figure className="m-0 mx-auto md:mx-0 text-center">
+            <a href={SHOW_ORDER_PDF} target="_blank" rel="noopener noreferrer" aria-label="Open the show order PDF">
+              <img
+                data-testid="recital-show-order-qr"
+                src={SHOW_ORDER_QR}
+                alt="QR code that opens the Holiday Remix 2026 show order PDF"
+                width="220"
+                height="220"
+                loading="lazy"
+                className="block w-[220px] h-[220px] bg-white p-2"
+              />
+            </a>
+            <figcaption className="font-body text-xs font-bold tracking-[0.2em] uppercase text-mist-400 mt-3">Scan for the show order</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="tickets" className="bg-ink-base border-t border-white/[0.08] px-6 lg:px-24 py-16 lg:py-20 scroll-mt-24" aria-label="Tickets">
         <div className="max-w-[1440px] mx-auto">
           <Kicker accent={ACCENT}>Tickets</Kicker>
           <SectionHeading className="text-white mb-5">Get your tickets</SectionHeading>

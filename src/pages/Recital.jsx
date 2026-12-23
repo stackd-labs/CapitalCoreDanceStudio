@@ -3,91 +3,26 @@ import Footer from '../components/Footer'
 import SEO from '../components/SEO'
 import Hero from '../components/Hero'
 import { Kicker, SectionHeading, PrimaryAction, GhostAction, CtaBand, InverseAction } from '../components/blocks'
-import { eventSchema, simpleBreadcrumb } from '../lib/schema'
+import { simpleBreadcrumb } from '../lib/schema'
 import { ACCENTS } from '../lib/pageAccents'
 import { onAccent } from '../lib/accentContrast'
 
-// Added 2026-10-26: the Holiday Remix 2026 recital. The June 2026 recital pages were
-// deleted on 2026-08-19 and this is a new page, not a restoration. It sits on the same
-// blocks as every other section page and wears gold.
-//
-// Deliberately NOT on this page: recital fees. Those ($ per routine) are for enrolled
-// families and go out by email and the portal, so they stay off the public site.
-// Tickets are SOLD in the studio portal, not here: the prices are shown below and the
-// button sends the buyer to the portal's /recital-tickets page, which takes the PayPal
-// payment and attaches the order to their portal account when their email matches one.
-const ACCENT = ACCENTS.gold
-const TICKETS_URL = 'https://studio.capitalcoredance.com/recital-tickets'
+// Spring Recital teaser (Chanel 2026-12-23). The Holiday Remix 2026 page (gold, flyer,
+// tickets, show order PDF + QR) was retired after the 19 December show; its history is in git.
+// Back on the site's own look: the five-accent stripe hero and the default red, no holiday art.
+// Only "May 2027" is known. Add the date, venue and tickets here once the studio confirms them,
+// and add an eventSchema() to the JSON-LD at the same time (it needs a real date).
+const ACCENT = ACCENTS.red
+const SPRING_REGISTER_URL = 'https://studio.capitalcoredance.com/register/classes'
 
-const VENUE = {
-  name: 'Powhatan Middle School',
-  street: '4135 Old Buckingham Rd',
-  city: 'Powhatan',
-  region: 'VA',
-  postalCode: '23139',
-}
-const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  `${VENUE.name}, ${VENUE.street}, ${VENUE.city}, ${VENUE.region} ${VENUE.postalCode}`,
-)}`
-
-// Show order (Chanel 2026-12-19): the "tree" version of the program as a PDF, plus a QR code
-// that opens that same PDF, so people at the show can scan it from a phone.
-const SHOW_ORDER_PDF = '/holiday-remix-2026-show-order.pdf'
-const SHOW_ORDER_QR = '/holiday-remix-2026-show-order-qr.png'
-
-const FACTS = [
-  ['Date', 'Saturday, December 19, 2026'],
-  ['Time', '2:00 PM'],
-  ['Where', `${VENUE.name}, ${VENUE.street}, ${VENUE.city}, ${VENUE.region} ${VENUE.postalCode}`],
-]
-
-// Same tiers as the June 2026 recital. Confirmed with the studio 2026-10-26.
-const TICKETS = [
-  { price: '$25', label: 'Adult', note: 'General admission' },
-  { price: '$15', label: 'Ages 4 to 11', note: 'Kids ticket' },
-  { price: 'Free', label: '3 and under', note: 'No ticket cost' },
-]
-
-// "What to expect" became "Get involved" (Chanel 2026-11-27): volunteers, guest performers, vendors.
-const GET_INVOLVED = [
-  { key: 'volunteers', label: 'Volunteers', text: 'We would love your help behind the scenes and throughout recital weekend.', link: 'volunteer' },
-  { key: 'guests', label: 'Guests', text: 'We are looking for guests to join our show! If you would like to be part of Holiday Remix 2026, let us know.', link: 'contact' },
-  { key: 'vendors', label: 'Vendors', text: 'Have a business you want to promote, or items you would like to sell at the recital? Let us know and we will be in touch.', link: 'contact' },
-]
-
-// Recital weekend details, matching the "Everything You Need to Know" email to families
-// (Chanel 2026-11-27). Fees and balances stay off this public page on purpose.
-const VOLUNTEER_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfgwuYcj4eoHVu3PBFjyHb2itTamObqNI5f-IRha1dEPAbYgA/viewform?usp=header'
-
-const WEEKEND = [
-  ['Dress rehearsal', 'Friday, December 18, 6:00 to 8:30 PM at Powhatan Middle School. Dancers arrive by 6:15 PM.'],
-  ['Show day', 'Saturday, December 19. Dancers arrive between 12:45 and 1:15 PM and go to the dancer check-in table. The show starts at 2:00 PM.'],
-]
-
-const RECITAL_JSON_LD = [
-  simpleBreadcrumb('Recital', '/recital'),
-  eventSchema({
-    name: 'Holiday Remix 2026 Recital',
-    description:
-      'Capital Core Dance Studio presents Holiday Remix 2026, a celebration of joy, music, art and dance.',
-    startDate: '2026-12-19T14:00:00-05:00',
-    location: {
-      name: VENUE.name,
-      streetAddress: VENUE.street,
-      addressLocality: VENUE.city,
-      addressRegion: VENUE.region,
-      postalCode: VENUE.postalCode,
-    },
-    image: 'https://www.capitalcoredance.com/holiday-remix-2026.jpg',
-  }),
-]
+const RECITAL_JSON_LD = [simpleBreadcrumb('Recital', '/recital')]
 
 export default function Recital() {
   return (
     <div className="min-h-screen flex flex-col bg-ink-base">
       <SEO
-        title="Holiday Remix 2026 Recital | Capital Core Dance Studio"
-        description="Holiday Remix 2026, the Capital Core Dance Studio recital. Saturday, December 19 at 2 PM at Powhatan Middle School. Adult tickets $25, ages 4 to 11 $15, children 3 and under free. Tickets on sale now."
+        title="Spring Recital 2027 | Capital Core Dance Studio"
+        description="The Capital Core Dance Studio Spring Recital is coming in May 2027. Date, location and ticket details are coming soon. Spring 2027 class registration is open."
         canonical="/recital"
         jsonLd={RECITAL_JSON_LD}
       />
@@ -95,164 +30,32 @@ export default function Recital() {
       <main id="main-content" tabIndex={-1} className="flex-1 min-w-0">
 
       <Hero
-        eyebrow="Saturday · December 19 · 2 PM"
-        title={['Holiday', [{ text: 'Remix', accent: ACCENT }, { text: ' 2026' }]]}
-        tagline="A celebration of joy, music, art & dance"
-        body="The Capital Core Dance Studio recital. Join us at Powhatan Middle School to watch our dancers take the stage."
-        // A portrait collage (2026-11-10): the recital flyer dissolving into dancers on
-        // stage, from the flyer and a stage photograph from the Leveless project. The
-        // desktop well is a 400-wide portrait box this fits exactly; the low object
-        // position keeps the dancers in the short mobile band.
-        photoSrc="/holiday-remix-2026-hero.jpg"
-        photoAlt="Holiday Remix 2026 recital flyer, Capital Core Dance Studio, fading into dancers performing on stage under colored spotlights."
-        photoObjectPosition="center 88%"
-        clipStart={22}
+        variant="stripe"
+        eyebrow="Coming May 2027"
+        title={['Spring', [{ text: 'Recital', accent: ACCENT }]]}
+        tagline="Our dancers take the stage this spring"
+        body="Our Spring Recital is coming in May 2027. Date, location and ticket details are coming soon."
+        photoSrc="/card-recital.jpg"
+        photoAlt="Young dancers performing together on stage under blue stage lights."
+        photoObjectPosition="center 60%"
         accent={ACCENT}
         actions={
           <>
-            <PrimaryAction accent={ACCENT} href={TICKETS_URL} data-testid="recital-hero-tickets">Get tickets</PrimaryAction>
+            <PrimaryAction accent={ACCENT} href={SPRING_REGISTER_URL} data-testid="recital-register">Register for spring classes</PrimaryAction>
             <GhostAction to="/contact">Ask us a question</GhostAction>
           </>
         }
       />
 
-      <section className="bg-ink-deep px-6 lg:px-24 py-16 lg:py-20" aria-label="Show details">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,420px)_1fr] gap-10 lg:gap-16 items-start">
-          <img
-            data-testid="recital-flyer"
-            src="/holiday-remix-2026.jpg"
-            alt="Holiday Remix 2026 recital flyer: Capital Core Dance Studio. A celebration of joy, music, art and dance. December 19th, 2026."
-            width="1145"
-            height="1374"
-            loading="lazy"
-            className="w-full max-w-[420px] mx-auto lg:mx-0 h-auto border border-white/[0.12]"
-          />
-          <div>
-            <Kicker accent={ACCENT}>The show</Kicker>
-            <SectionHeading className="text-white mb-6">A celebration of joy, music, art &amp; dance</SectionHeading>
-            <p className="font-body text-mist-300 text-[17px] leading-relaxed mb-8 max-w-[60ch]">
-              Our Holiday Remix 2026 recital is the studio&apos;s big stage moment of the
-              season. Bring the family, find your seats, and cheer on every dancer.
-            </p>
-            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5">
-              {FACTS.map(([label, value]) => (
-                <div
-                  key={label}
-                  data-testid="recital-fact"
-                  className="pl-5 border-l-2"
-                  style={{ borderColor: ACCENT }}
-                >
-                  <dt className="font-body text-xs font-bold tracking-[0.2em] uppercase text-mist-400">{label}</dt>
-                  <dd className="font-body text-white text-lg m-0">{value}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-8">
-              <PrimaryAction accent={ACCENT} href={MAP_URL} data-testid="recital-map-link">
-                Get directions
-              </PrimaryAction>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="show-order" className="bg-ink-base px-6 lg:px-24 py-16 lg:py-20 scroll-mt-24" aria-label="Show order">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-[1fr_auto] gap-10 lg:gap-16 items-center">
-          <div>
-            <Kicker accent={ACCENT}>Show order</Kicker>
-            <SectionHeading className="text-white mb-5">Follow along at the show</SectionHeading>
-            <p className="font-body text-mist-300 text-[17px] leading-relaxed max-w-[60ch]">
-              See every routine in order, from our opening number to the finale. Open the show
-              order on your phone, or scan the QR code.
-            </p>
-            <div className="mt-8">
-              <PrimaryAction accent={ACCENT} href={SHOW_ORDER_PDF} target="_blank" rel="noopener noreferrer" data-testid="recital-show-order-pdf">
-                View the show order (PDF)
-              </PrimaryAction>
-            </div>
-          </div>
-          <figure className="m-0 mx-auto md:mx-0 text-center">
-            <a href={SHOW_ORDER_PDF} target="_blank" rel="noopener noreferrer" aria-label="Open the show order PDF">
-              <img
-                data-testid="recital-show-order-qr"
-                src={SHOW_ORDER_QR}
-                alt="QR code that opens the Holiday Remix 2026 show order PDF"
-                width="220"
-                height="220"
-                loading="lazy"
-                className="block w-[220px] h-[220px] bg-white p-2"
-              />
-            </a>
-            <figcaption className="font-body text-xs font-bold tracking-[0.2em] uppercase text-mist-400 mt-3">Scan for the show order</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section id="tickets" className="bg-ink-base border-t border-white/[0.08] px-6 lg:px-24 py-16 lg:py-20 scroll-mt-24" aria-label="Tickets">
+      <section className="bg-ink-deep px-6 lg:px-24 py-16 lg:py-20" aria-label="About the Spring Recital">
         <div className="max-w-[1440px] mx-auto">
-          <Kicker accent={ACCENT}>Tickets</Kicker>
-          <SectionHeading className="text-white mb-5">Get your tickets</SectionHeading>
-          <p className="font-body text-mist-300 text-[17px] leading-relaxed max-w-[60ch]">
-            Tickets on sale now! Seating is open seating, so sit wherever you like. Tickets are
-            bought securely through the studio portal, and your confirmation arrives by email.
+          <Kicker accent={ACCENT}>Spring Recital 2027</Kicker>
+          <SectionHeading className="text-white mb-6">Details coming soon</SectionHeading>
+          <p data-testid="recital-coming-soon" className="font-body text-mist-300 text-[17px] leading-relaxed max-w-[60ch] m-0">
+            Every class works toward the recital, so the spring session is the time to join.
+            Register for Spring 2027 classes now, and we will share the recital date, location
+            and tickets here and by email as soon as they are set.
           </p>
-          <div className="mt-8 mb-10">
-            <PrimaryAction accent={ACCENT} href={TICKETS_URL} data-testid="recital-buy-tickets">
-              Buy tickets now
-            </PrimaryAction>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-            {TICKETS.map((t) => (
-              <div
-                key={t.label}
-                data-testid="recital-ticket"
-                className="border border-white/[0.12] px-[26px] pt-[26px] pb-[30px] border-t-[3px]"
-                style={{ borderTopColor: ACCENT }}
-              >
-                <div className="font-display uppercase text-[56px] leading-none" style={{ color: ACCENT }}>
-                  {t.price}
-                </div>
-                <div className="font-display uppercase text-white text-[24px] leading-none mt-4 mb-2">{t.label}</div>
-                <div className="font-body text-[14.5px] leading-[1.55] text-mist-400">{t.note}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-ink-deep px-6 lg:px-24 py-16 lg:py-20" aria-label="What to expect">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
-          <div data-testid="recital-get-involved">
-            <Kicker accent={ACCENT}>Get involved</Kicker>
-            <SectionHeading className="text-white mb-6">Volunteers, guests and vendors</SectionHeading>
-            <dl className="flex flex-col gap-5 m-0">
-              {GET_INVOLVED.map((g) => (
-                <div key={g.key} className="pl-5 border-l-2" style={{ borderColor: ACCENT }}>
-                  <dt className="font-body text-xs font-bold tracking-[0.2em] uppercase text-mist-400">{g.label}</dt>
-                  <dd className="font-body text-mist-300 text-[17px] leading-relaxed m-0">
-                    {g.text}{' '}
-                    {g.link === 'volunteer' ? (
-                      <a href={VOLUNTEER_URL} target="_blank" rel="noopener noreferrer" className="underline text-white">Sign up to volunteer</a>
-                    ) : (
-                      <a href="/contact" className="underline text-white">Contact us</a>
-                    )}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div data-testid="recital-weekend">
-            <Kicker accent={ACCENT}>Recital weekend</Kicker>
-            <SectionHeading className="text-white mb-6">Rehearsal and show day</SectionHeading>
-            <dl className="flex flex-col gap-5 m-0">
-              {WEEKEND.map(([label, value]) => (
-                <div key={label} className="pl-5 border-l-2" style={{ borderColor: ACCENT }}>
-                  <dt className="font-body text-xs font-bold tracking-[0.2em] uppercase text-mist-400">{label}</dt>
-                  <dd className="font-body text-white text-[17px] leading-relaxed m-0">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
         </div>
       </section>
 

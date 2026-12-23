@@ -64,17 +64,15 @@ const HOME_CARDS = [
   },
   {
     // Replaced the Little Movers card on 2026-11-10 (Little Movers is paused; the page and its
-    // waitlist are still reachable from the nav). Take this card out after the 19 December show.
+    // waitlist are still reachable from the nav). Holiday Remix 2026 until 2026-12-23, now the
+    // Spring Recital teaser. The photo is the pre-holiday recital card, restored from git.
     to: '/recital',
     name: 'Recital Information',
     blurb:
-      'Holiday Remix 2026: Saturday, December 19 at 2 PM at Powhatan Middle School. Tickets on sale now! Open seating.',
-    photoCaption: 'Holiday Remix 2026 recital',
-    // A collage (2026-11-10): the recital flyer on the left, dissolving into a dancer
-    // ensemble on stage on the right. Built from the flyer and a stage photograph from the
-    // Leveless project, cut to the card's 2:1 well so `cover` crops nothing important.
+      'Our Spring Recital is coming in May 2027. Date, location and ticket details are coming soon.',
+    photoCaption: 'Spring Recital 2027',
     photoSrc: '/card-recital.jpg',
-    photoAlt: 'Holiday Remix 2026 recital flyer beside dancers performing on stage under colored spotlights.',
+    photoAlt: 'Young dancers performing together on stage under blue stage lights.',
   },
   {
     to: '/birthdays',
@@ -118,11 +116,6 @@ const HOME_CARDS = [
 // added or dropped; the style count matches the list in the FAQ answer, which is
 // itself taken from the schedule. Give us real figures and they can go back in.
 const CLASS_COUNT = SCHEDULE.reduce((total, day) => total + day.classes.length, 0)
-
-// Two shades darker than the emerald in the recital flyer's velvet curtains, so the flyer
-// lifts off it. White on it is about 17:1 and the
-// gold text and button about 8:1, so every line in the banner clears AA.
-const RECITAL_GREEN = '#061f16'
 
 // Light blue for the Spring 2027 registration banner (studio, 2026-12-11), with navy text
 // (#0b2545 on #bfe3ff is about 13:1).
@@ -200,48 +193,10 @@ export default function Home() {
           argument and the reason it was solid gold rather than a bordered navy band are
           both in that commit's version of this comment. */}
 
-      {/* Recital banner, added 2026-10-26 on the feat/recital-page branch. It takes the slot
-          the Halloween Spirit Week and Hot Cocoa Party cards held under the hero, and goes
-          live with the /recital page on 1 November 2026. Deep green, pulled from the flyer's velvet
-          curtains, so the flyer stands out; the gold stays on the text and the button.
-          Take it out once the 19 December show has passed. */}
-      <section
-        data-testid="recital-banner"
-        aria-label="Holiday Remix 2026 recital"
-        className="px-6 lg:px-24 py-10 lg:py-12"
-        style={{ background: RECITAL_GREEN }}
-      >
-        <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
-          <img
-            src="/holiday-remix-2026-card.jpg"
-            alt="Holiday Remix 2026 recital flyer: a ballerina in a spotlight beside a decorated Christmas tree."
-            width="360"
-            height="432"
-            className="w-[180px] md:w-[200px] h-auto flex-none self-center md:self-auto shadow-[0_8px_28px_rgba(0,0,0,0.45)] border border-white/20"
-          />
-          <div className="flex-1 text-white">
-            <div
-              className="font-body font-semibold text-[12px] tracking-[0.3em] uppercase mb-3"
-              style={{ color: ACCENTS.gold }}
-            >
-              Holiday Remix 2026
-            </div>
-            <h2 className="font-display uppercase text-[32px] sm:text-[40px] lg:text-[46px] leading-[0.98] text-balance m-0">
-              Our recital is Saturday, December 19
-            </h2>
-            <p className="font-body text-[16.5px] leading-relaxed mt-4 mb-0 max-w-[56ch] text-mist-100">
-              2 PM at Powhatan Middle School. Tickets on sale now! Seating is open seating.
-            </p>
-          </div>
-          <div className="flex-none">
-            <PrimaryAction accent={ACCENTS.gold} to="/recital" data-testid="recital-banner-link">
-              Get tickets &rarr;
-            </PrimaryAction>
-          </div>
-        </div>
-      </section>
+      {/* The green Holiday Remix 2026 recital banner sat here (2026-10-26 to 2026-12-23).
+          Removed after the 19 December show; recoverable from git history. */}
 
-      {/* Spring 2027 registration banner, added 2026-12-11 under the recital banner. Light
+      {/* Spring 2027 registration banner, added 2026-12-11 (first under the hero since 2026-12-23). Light
           blue, links to the portal's class registration. */}
       <section
         data-testid="spring-registration-banner"

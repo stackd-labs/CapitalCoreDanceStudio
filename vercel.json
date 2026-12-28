@@ -1,5 +1,11 @@
 {
+  "buildCommand": "npm run build",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
+    { "source": "/birthday-booking", "destination": "/birthdays", "permanent": true },
+    { "source": "/birthday-payment", "destination": "/birthdays", "permanent": true },
+    { "source": "/birthday-thankyou", "destination": "/birthdays", "permanent": true },
     { "source": "/camps", "destination": "/classes", "permanent": true },
     { "source": "/camp-registration", "destination": "/classes", "permanent": true },
     { "source": "/camp-payment", "destination": "/classes", "permanent": true },
@@ -14,14 +20,13 @@
     { "source": "/recitalshop", "destination": "/", "permanent": true },
     { "source": "/recitalshop/:path*", "destination": "/", "permanent": true }
   ],
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     },
     {
-      "source": "/index.html",
+      "source": "/((?!assets/|api/).*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     },
     {

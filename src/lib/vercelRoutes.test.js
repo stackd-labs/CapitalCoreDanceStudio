@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { accentForPath } from './pageAccents'
+import { ROUTES } from './routes'
 
 // 🔴 Added 2026-10-26. vercel.json 308'd /recital to / after the June 2026 recital was
 // retired, and nothing noticed when the new /recital page shipped: the dev server never
@@ -18,9 +19,8 @@ test('retired /recital sub-pages (shirts, thank-you) still redirect', () => {
   expect(sources).toContain('/recital/:path+')
 })
 
-test('the SPA rewrite serves /recital from index.html', () => {
-  const rewrite = new RegExp(`^${config.rewrites[0].source}$`)
-  expect(rewrite.test('/recital')).toBe(true)
+test('/recital is built as its own page', () => {
+  expect(ROUTES).toContain('/recital')
 })
 
 test('/recital has its own gold accent', () => {

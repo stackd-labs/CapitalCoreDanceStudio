@@ -138,7 +138,7 @@ export default function Home() {
            string and the one on Blog.jsx were the two places still promising it.
            Little Movers and the Dance Company take its place — they are what the
            studio is actually selling. */
-        description="Capital Core Dance Studio offers ballet, hip hop, jazz, contemporary, and tap classes for babies through adults in Midlothian, VA. Year-round programs, Spring 2027 classes, Little Movers, adult evening classes, the Dance Company, and birthday parties. Serving Chesterfield County and Richmond."
+        description="Capital Core Dance Studio offers ballet, hip hop, jazz, contemporary, and tap classes for ages 2 through adult in Midlothian, VA. Year-round programs, Spring 2027 classes, adult evening classes, the Dance Company, and birthday parties. Serving Chesterfield County and Richmond."
         canonical="/"
         jsonLd={localBusinessSchema}
       />

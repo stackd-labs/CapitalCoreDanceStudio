@@ -49,7 +49,7 @@ test('postings start collapsed', () => {
   for (const title of ['Preschool Instructor', 'Irish Dance Instructor']) {
     expect(toggleFor(title)).toHaveAttribute('aria-expanded', 'false')
   }
-  expect(screen.queryByText(/Little Movers is designed for infants/)).not.toBeInTheDocument()
+  expect(screen.getByText(/Little Movers is designed for infants/)).not.toBeVisible()
 })
 
 test('expanding a posting reveals its full description and an apply button', () => {
@@ -58,7 +58,7 @@ test('expanding a posting reveals its full description and an apply button', () 
   fireEvent.click(toggle)
 
   expect(toggle).toHaveAttribute('aria-expanded', 'true')
-  expect(screen.getByText(/Little Movers is designed for infants/)).toBeInTheDocument()
+  expect(screen.getByText(/Little Movers is designed for infants/)).toBeVisible()
   expect(screen.getByText("Moovin' & Groovin'")).toBeInTheDocument()
   expect(screen.queryByText('Sensory Steps')).not.toBeInTheDocument()
   expect(screen.getByText(/\$15\.00 to \$25\.00 per hour/)).toBeInTheDocument()

@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Home from './pages/Home'
 import Classes from './pages/Classes'
@@ -45,7 +45,7 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <>
       <a href="#main-content" className="skip-link">Skip to content</a>
       <ScrollToTop />
       <Routes>
@@ -85,6 +85,6 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <CookieBanner />
-    </BrowserRouter>
+    </>
   )
 }

@@ -4,6 +4,8 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
 import Hero from '../components/Hero'
+import QuickAnswer from '../components/QuickAnswer'
+import { QUICK_ANSWERS } from '../lib/quickAnswers'
 import {
   Kicker,
   SectionHeading,
@@ -186,6 +188,8 @@ export default function Birthdays() {
           </>
         }
       />
+
+      <QuickAnswer item={QUICK_ANSWERS.birthdays} accent={ACCENT} />
 
       {/* Spring 2027 request notice. Request-only: no 2026 dates, availability confirmed by
           the studio before any deposit. Added 2026-11-16. */}

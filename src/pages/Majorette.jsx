@@ -2,6 +2,8 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
 import Hero from '../components/Hero'
+import QuickAnswer from '../components/QuickAnswer'
+import { QUICK_ANSWERS } from '../lib/quickAnswers'
 import { Kicker, SectionHeading, PrimaryAction, GhostAction, CtaBand, InverseAction } from '../components/blocks'
 import { simpleBreadcrumb } from '../lib/schema'
 import { getClassInfo } from '../lib/classInfo'
@@ -43,7 +45,9 @@ export default function Majorette() {
     <div className="min-h-screen flex flex-col bg-ink-base">
       <SEO
         title="Majorette Class in Midlothian, VA | Capital Core Dance Studio"
-        description={`Majorette class for ages 6 to 17 in Midlothian, VA. Wednesdays ${ROW.time} with ${ROW.instructor}. Baton, technique, style and performance. All skill levels welcome.`}
+        description={IS_RUNNING
+          ? `Majorette class for ages 6 to 17 in Midlothian, VA. ${ROW.day}s ${ROW.time} with ${ROW.instructor}. Baton, technique, style and performance. All skill levels welcome.`
+          : 'Majorette classes for ages 6 to 17 at Capital Core Dance Studio in Midlothian, VA. Baton, technique, style and performance. Not running in Spring 2027. Ask us about the next session.'}
         canonical="/majorette"
         jsonLd={MAJORETTE_JSON_LD}
       />
@@ -68,6 +72,8 @@ export default function Majorette() {
           </>
         }
       />
+
+      <QuickAnswer item={QUICK_ANSWERS.majorette} accent={ACCENT} />
 
       <section className="bg-ink-deep px-6 lg:px-24 py-16 lg:py-20">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,420px)_1fr] gap-10 lg:gap-16 items-start">

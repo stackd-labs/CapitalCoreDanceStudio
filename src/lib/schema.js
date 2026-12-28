@@ -69,6 +69,7 @@ export const localBusinessSchema = {
   '@type': 'DanceSchool',
   '@id': `${SITE_URL}/#dance-school`,
   name: 'Capital Core Dance Studio',
+  alternateName: 'Capital Core Dance',
   url: SITE_URL,
   logo: `${SITE_URL}/logo.png`,
   image: `${SITE_URL}/og-image.jpg`,
@@ -85,7 +86,7 @@ export const localBusinessSchema = {
   // someone to start it. The styles below match the fall schedule and the answer in
   // src/lib/faqs.js. Keep the three in step.
   description:
-    'Capital Core Dance Studio offers year-round dance classes, Little Movers movement classes for babies and preschoolers, adult evening classes, a youth performance and competition company, and birthday parties in Midlothian, VA. Styles include ballet, jazz, hip hop, contemporary, tap, acro, tumbling, lyrical, modern, breakdancing, musical theatre, and pom/cheer.',
+    'Capital Core Dance Studio offers year-round dance classes for ages 2 through adult, adult evening classes, a youth performance and competition company, and birthday parties in Midlothian, VA. Styles include ballet, tap, jazz, hip hop, contemporary, tumbling, breakdancing, and musical theatre.',
   areaServed: AREA_SERVED,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -95,11 +96,11 @@ export const localBusinessSchema = {
     // programmes actually being sold. Replaced 2026-08-19. Every URL below must be
     // a live route in App.jsx — check before adding one back.
     itemListElement: [
-      { '@type': 'Offer', name: 'Year-Round Dance Classes', url: `${SITE_URL}/classes` },
-      { '@type': 'Offer', name: 'Little Movers (Babies to Age 5)', url: `${SITE_URL}/little-movers` },
-      { '@type': 'Offer', name: 'Adult Dance Classes', url: `${SITE_URL}/adult-classes` },
-      { '@type': 'Offer', name: 'Capital Core Dance Company', url: `${SITE_URL}/dance-company` },
-      { '@type': 'Offer', name: 'Birthday Party Packages', url: `${SITE_URL}/birthdays` },
+      // Little Movers comes back here when it is running again; it is paused, waitlist only.
+      { '@type': 'Offer', name: 'Kids Dance Classes', description: 'Weekly classes from age 2, from $65 a month. Spring 2027 runs January 11 to May 21. First class free.', price: '65', priceCurrency: 'USD', url: `${SITE_URL}/classes` },
+      { '@type': 'Offer', name: 'Adult Dance Classes', description: 'Evening classes for ages 16 and up, $85 a month or $25 to drop in. Beginners welcome.', price: '85', priceCurrency: 'USD', url: `${SITE_URL}/adult-classes` },
+      { '@type': 'Offer', name: 'Capital Core Dance Company', description: 'Youth performance and competition team, ages 6 and up, $150 a month.', price: '150', priceCurrency: 'USD', url: `${SITE_URL}/dance-company` },
+      { '@type': 'Offer', name: 'Kids Dance Birthday Parties', description: 'Private 90-minute parties for ages 2 to 17, from $199 for up to 10 children.', price: '199', priceCurrency: 'USD', url: `${SITE_URL}/birthdays` },
     ],
   },
   sameAs: SOCIAL,

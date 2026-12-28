@@ -4,6 +4,8 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
 import Hero from '../components/Hero'
+import QuickAnswer from '../components/QuickAnswer'
+import { QUICK_ANSWERS } from '../lib/quickAnswers'
 import PhotoSlot from '../components/PhotoSlot'
 import ClassCalendar from '../components/ClassCalendar'
 import { Kicker, SectionHeading, PrimaryAction, GhostAction } from '../components/blocks'
@@ -161,6 +163,9 @@ function ClassCard({ cls }) {
   )
 }
 
+// Counted from the schedule, without company rehearsal, which is not open to register for.
+const WEEKLY_COUNT = SCHEDULE.flatMap((d) => d.classes).filter((c) => c.program !== 'competition').length
+
 export default function Classes() {
   const [selectedProgram, setSelectedProgram] = useState('All')
   const [selectedAge, setSelectedAge] = useState('All')
@@ -185,7 +190,7 @@ export default function Classes() {
     <div className="min-h-screen flex flex-col bg-ink-base">
       <SEO
         title="Spring 2027 Dance Classes in Midlothian, VA | Ballet, Hip Hop, Jazz &amp; More – Capital Core Dance Studio"
-        description="Spring 2027 dance classes (Jan 11 – May 21) for ages 2 through adult at Capital Core Dance Studio in Midlothian, VA. Ballet, jazz, hip hop, contemporary, tap, modern, musical theatre, and adult classes. First class is always free."
+        description="Spring 2027 dance classes (Jan 11 – May 21) for ages 2 through adult at Capital Core Dance Studio in Midlothian, VA. Ballet, jazz, hip hop, contemporary, tap, musical theatre, and adult classes. First class is always free."
         canonical="/classes"
         jsonLd={CLASSES_JSON_LD}
       />
@@ -196,7 +201,7 @@ export default function Classes() {
         eyebrow="2026 – 2027 Season"
         title={['Find your', [{ text: 'class', accent: ACCENT }]]}
         tagline="Ages 2 through adult · all levels"
-        body="Twenty-two classes a week across five evenings, from a first plié at two years old to adult contemporary. Your first class is always free."
+        body={`${WEEKLY_COUNT} classes a week across five evenings, from a first plié at two years old to adult contemporary. Your first class is always free.`}
         photoSrc="/classes-hero-1.jpg"
         photoAlt="Young dancers in class at Capital Core Dance Studio in Midlothian, VA"
         photoObjectPosition="center 25%"
@@ -208,6 +213,8 @@ export default function Classes() {
           </>
         }
       />
+
+      <QuickAnswer item={QUICK_ANSWERS.preschool} accent={ACCENT} />
 
       {/* Filter bar */}
       <div className="bg-ink-base border-b border-white/[0.12] px-6 lg:px-24 py-8 lg:py-11 sticky top-[81px] z-40">

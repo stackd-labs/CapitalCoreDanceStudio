@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { accentForPath } from '../lib/pageAccents'
 import { onAccent } from '../lib/accentContrast'
@@ -12,6 +12,7 @@ import { onAccent } from '../lib/accentContrast'
 //
 // It takes the page's own accent like the navbar and footer do, so the notice reads as
 // part of the page it appears over rather than as a red slab on every one of them.
+const noSubscribe = () => () => {}
 const STORAGE_KEY = 'ccd-consent'
 
 export default function CookieBanner() {
@@ -26,6 +27,8 @@ export default function CookieBanner() {
       return true
     }
   })
+  // False while the page is built and on the first browser pass, so the two match.
+  const inBrowser = useSyncExternalStore(noSubscribe, () => true, () => false)
   const { pathname } = useLocation()
   const accent = accentForPath(pathname)
 
@@ -42,7 +45,7 @@ export default function CookieBanner() {
     document.getElementById('main-content')?.focus({ preventScroll: true })
   }
 
-  if (!visible) return null
+  if (!inBrowser || !visible) return null
 
   return (
     // Outer wrapper has pointer-events-none so empty space around the banner

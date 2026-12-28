@@ -135,11 +135,11 @@ test('answers start collapsed and open on click', () => {
   renderFAQ()
   const question = screen.getByRole('button', { name: /What dance styles do you offer/i })
   expect(question).toHaveAttribute('aria-expanded', 'false')
-  expect(screen.queryByText(/ballet, tap, jazz, hip hop, contemporary/i)).not.toBeInTheDocument()
+  expect(screen.getByText(/ballet, tap, jazz, hip hop, contemporary/i)).not.toBeVisible()
 
   fireEvent.click(question)
   expect(question).toHaveAttribute('aria-expanded', 'true')
-  expect(screen.getByText(/ballet, tap, jazz, hip hop, contemporary/i)).toBeInTheDocument()
+  expect(screen.getByText(/ballet, tap, jazz, hip hop, contemporary/i)).toBeVisible()
 
   fireEvent.click(question)
   expect(question).toHaveAttribute('aria-expanded', 'false')

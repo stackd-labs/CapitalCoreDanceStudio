@@ -58,11 +58,10 @@ function FAQItem({ q, a }) {
           {q}
         </span>
       </button>
-      {open && (
-        <p className="font-body text-[15px] leading-[1.65] text-mist-400 mt-2 ml-[30px] mb-0">
-          {a}
-        </p>
-      )}
+      {/* Always in the page, hidden while folded: AI tools read the HTML, not the click. */}
+      <p hidden={!open} className="font-body text-[15px] leading-[1.65] text-mist-400 mt-2 ml-[30px] mb-0">
+        {a}
+      </p>
     </div>
   )
 }

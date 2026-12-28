@@ -35,6 +35,8 @@ export default defineConfig(({ mode }) => ({
   // Bind IPv4 loopback explicitly: the default resolved to IPv6-only (::1) here and the
   // browser could not connect. Local machine only, not exposed to the network.
   server: { host: '127.0.0.1', port: 5173, strictPort: true },
+  // The build renders pages in Node, which cannot load this package's CommonJS entry by name.
+  ssr: { noExternal: ['react-helmet-async'] },
   test: {
     environment: 'jsdom',
     globals: true,

@@ -10,12 +10,14 @@
 // fresh, so a price or a date has one home and cannot end up with two versions.
 
 import { REGISTRATION } from './tuition'
+import { QUICK_ANSWERS } from './quickAnswers'
 
 
 // Exported so the test can derive the category and question counts instead of hardcoding
 // them. They were hardcoded as "seven categories and thirty-two questions", which meant
 // every content change here failed the suite on a number rather than on a fact.
 export const FAQS = [
+  { category: 'Finding a Class', items: Object.values(QUICK_ANSWERS) },
   {
     category: 'Classes & Programs',
     items: [
@@ -28,13 +30,13 @@ export const FAQS = [
         // one thing. The careers page is hiring an Irish instructor and says plainly that
         // the class is not on the schedule yet; when it lands, add it to
         // src/lib/schedule.js first and let the rest follow from there.
-        a: 'On the Spring 2027 schedule: ballet, tap, jazz, hip hop, contemporary, modern, tumbling, breakdancing and musical theatre — mostly taught as two-style combination classes. The schedule is subject to change. On top of that we run Little Movers for ages 0–5, adult evening classes for 16 and up, and the Dance Company for our competition dancers.',
+        a: 'On the Spring 2027 schedule: ballet, tap, jazz, hip hop, contemporary, tumbling, breakdancing and musical theatre, mostly taught as two-style combination classes. The schedule is subject to change. On top of that we run adult evening classes for 16 and up, and the Dance Company for our competition dancers.',
       },
       {
         q: 'What ages do you teach?',
         // Was "starting at age 2", which stopped being true when Little Movers opened with
         // Baby & Me at 0–18 months.
-        a: 'From babies through adults. Little Movers is for ages 0–5, Tiny Core classes are for ages 2–5, Core starts at 5, Core Plus at 8, and our adult evening classes are 16 and up.',
+        a: 'Age 2 through adult. Tiny Core classes are for ages 2 to 5, Core starts at 5, and our adult evening classes are 16 and up. Little Movers, for ages 0 to 5, is paused right now with a waitlist open.',
       },
       {
         q: 'Do you have classes for beginners?',
@@ -112,11 +114,11 @@ export const FAQS = [
         // settled it on 2026-08-19 — NO Little Movers class is drop-off, and a
         // caregiver may stay in the room or wait in the studio. The Little Movers page
         // says the same thing above its schedule grid.
-        a: 'Little Movers is our movement-based enrichment programme for infants, toddlers and preschoolers — dance, music, sensory play, tumbling and active exploration. Right now it is one class, Moovin’ & Groovin’, for ages 0–5 on Wednesday mornings, where parents and caregivers participate alongside their little one.',
+        a: 'Little Movers is our movement-based enrichment programme for infants, toddlers and preschoolers — dance, music, sensory play, tumbling and active exploration, for ages 0–5. It is paused right now and may return in the spring of 2027. You can join the waitlist on the Little Movers page.',
       },
       {
         q: 'When do Little Movers classes meet?',
-        a: 'Little Movers meets once a week, on Wednesday mornings from 10:00 to 11:00 AM.',
+        a: 'Little Movers is paused right now. Before the pause it met on Wednesday mornings from 10:00 to 11:00 AM. Join the waitlist and we will share the new times when classes return.',
       },
       {
         q: 'How much does Little Movers cost?',

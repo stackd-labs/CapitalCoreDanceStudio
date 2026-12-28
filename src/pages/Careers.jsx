@@ -389,8 +389,8 @@ function RoleCard({ role }) {
         </span>
       </button>
 
-      {open && (
-        <div id={panelId} className="px-6 pb-8 lg:px-[30px] lg:pb-10 border-t border-white/[0.14]">
+      {(
+        <div id={panelId} hidden={!open} className="px-6 pb-8 lg:px-[30px] lg:pb-10 border-t border-white/[0.14]">
           <div className="max-w-[760px] pt-7">
             {role.intro.map((para) => (
               <p key={para} className="font-body text-[15.5px] leading-[1.7] text-mist-300 m-0 mb-4">

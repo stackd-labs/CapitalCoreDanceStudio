@@ -3,6 +3,8 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
 import Hero from '../components/Hero'
+import QuickAnswer from '../components/QuickAnswer'
+import { QUICK_ANSWERS } from '../lib/quickAnswers'
 import { Kicker, SectionHeading, PrimaryAction, GhostAction, CtaBand, InverseAction } from '../components/blocks'
 import { simpleBreadcrumb } from '../lib/schema'
 import { getClassInfo } from '../lib/classInfo'
@@ -147,6 +149,8 @@ export default function AdultClasses() {
           </>
         }
       />
+
+      <QuickAnswer item={QUICK_ANSWERS.adults} accent={ACCENT} />
 
       {/* Reassurance strip. Still no button — the hero's Register action sits directly
           above it, and two identical calls to action a hundred pixels apart read as a
